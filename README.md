@@ -29,6 +29,7 @@ groups, display and force controls you already know, rendered in 3D.
 |---|---|
 | **Filters** | Search, tags, attachments, existing files only, orphans |
 | **Groups** | Any number of colour groups, each with its own query |
+| **Colour by** | Folder, tag or link count — automatic, no queries to write |
 | **Display** | Arrows, text fade threshold, node size, link thickness |
 | **Forces** | Centre, repel, link force, link distance |
 | **Freeze** | Lock a note's connections on and orbit around them |
@@ -38,6 +39,25 @@ groups, display and force controls you already know, rendered in 3D.
   <img src="assets/controls.png" width="49%" alt="The controls panel">
   <img src="assets/groups.png" width="49%" alt="Colour groups and tag nodes">
 </p>
+
+## Colour
+
+Colour groups work exactly as they do in the core graph — a query and a colour,
+as many as you like. On top of that, **Display → Colour by** will colour the
+whole graph automatically:
+
+- **Folder** — every folder gets its own hue, so your vault's structure appears
+  without writing a single query
+- **Tag** — coloured by each note's first tag
+- **Link count** — a cold-to-warm heat map, so hubs stand out from leaves
+
+<p align="center">
+  <img src="assets/colour-folder.png" width="49%" alt="Coloured by folder">
+  <img src="assets/colour-links.png" width="49%" alt="Coloured by link count">
+</p>
+
+Hues are derived from the name itself, so a folder keeps its colour between
+sessions, and both themes get their own lightness so nothing washes out.
 
 ## Controls
 

@@ -3,7 +3,7 @@ const assert = require('assert');
 const Module = require('module');
 const load = Module._load;
 Module._load = (r, ...a) => (r === 'obsidian' ? { Plugin: class {}, ItemView: class {} } : load(r, ...a));
-const { step, project, unproject, buildGraph, compileQuery, DEFAULTS } = require('./main.js');
+const { step, project, unproject, buildGraph, compileQuery, colorKey, keyColor, DEFAULTS } = require('./main.js');
 
 /* ---------- query parsing ---------- */
 
@@ -54,6 +54,27 @@ const first = buildGraph(data, opts({}));
 first.nodes.find((x) => x.id === 'b.md').x = 123.5;
 const again = buildGraph(data, opts({}), new Map(first.nodes.map((x) => [x.id, x])));
 assert.strictEqual(again.nodes.find((x) => x.id === 'b.md').x, 123.5, 'rebuild lost node positions');
+
+/* ---------- automatic node colouring ---------- */
+
+const cnode = (o) => Object.assign({ name: 'n', path: 'n.md', tags: [], kind: 'file', deg: 1 }, o);
+assert.strictEqual(colorKey(cnode({}), 'none'), null, 'default mode must not colour');
+assert.strictEqual(colorKey(cnode({ path: 'Areas/Health/Sleep.md' }), 'folder'), 'Areas/Health');
+assert.strictEqual(colorKey(cnode({ path: 'Inbox.md' }), 'folder'), 'Vault root');
+assert.strictEqual(colorKey(cnode({ path: null }), 'folder'), null, 'tag/ghost nodes have no folder');
+assert.strictEqual(colorKey(cnode({ tags: ['project', 'x'] }), 'tag'), 'project', 'first tag wins');
+assert.strictEqual(colorKey(cnode({ kind: 'tag', name: '#idea' }), 'tag'), '#idea', 'a tag node colours as itself');
+
+// same key -> same colour every time; different keys -> different colours
+assert.deepStrictEqual(keyColor('Areas/Health', true), keyColor('Areas/Health', true), 'colours must be stable');
+assert.notDeepStrictEqual(keyColor('Areas/Health', true), keyColor('Projects', true), 'folders must differ');
+for (const c of keyColor('Projects/Helix', true)) assert.ok(c >= 0 && c <= 255, `channel out of range: ${c}`);
+assert.notDeepStrictEqual(keyColor('Projects', true), keyColor('Projects', false), 'light theme needs darker nodes');
+
+// link-count buckets ramp cold -> warm, so hubs read hotter than leaves
+const cold = keyColor(colorKey(cnode({ deg: 1 }), 'links', 64), true);
+const hot = keyColor(colorKey(cnode({ deg: 64 }), 'links', 64), true);
+assert.ok(hot[0] > hot[2] && cold[2] > cold[0], `link ramp is backwards: cold=${cold} hot=${hot}`);
 
 /* ---------- layout ---------- */
 
