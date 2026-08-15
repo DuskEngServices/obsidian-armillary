@@ -1,0 +1,10 @@
+{
+  "id": "graph-3d",
+  "name": "Armillary",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "A 3D graph view of your vault. Orbit, filter, group and freeze — with the same filters, groups, display and force controls as the core graph.",
+  "author": "Dusk Engineering Services",
+  "authorUrl": "https://duskengineering.services",
+  "isDesktopOnly": false
+}
