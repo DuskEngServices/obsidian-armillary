@@ -89,7 +89,7 @@ Themes are followed in both directions:
 
 **Manually** — download `main.js`, `manifest.json` and `styles.css` from the
 [latest release](../../releases/latest) into
-`<vault>/.obsidian/plugins/graph-3d/`, then enable it in Settings → Community
+`<vault>/.obsidian/plugins/armillary/`, then enable it in Settings → Community
 plugins.
 
 Open it with the ribbon icon, or the command **Open 3D graph view**.
@@ -107,7 +107,7 @@ Open it with the ribbon icon, or the command **Open 3D graph view**.
 ## Development
 
 No build step — `main.js` is the plugin. Clone into
-`<vault>/.obsidian/plugins/graph-3d/` and reload.
+`<vault>/.obsidian/plugins/armillary/` and reload.
 
 ```bash
 node test.js
